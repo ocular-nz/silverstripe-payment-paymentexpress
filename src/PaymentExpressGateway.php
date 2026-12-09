@@ -247,6 +247,11 @@ class PaymentExpressGateway_PxPay extends PaymentGateway_GatewayHosted
         $userID = $request->getVar('userid');
         $paymentID = $request->param('OtherID');
 
+        // the return URLs are public: with no result to look up there is nothing to ask PxPay
+        if (!$result) {
+            return new PaymentGateway_Incomplete();
+        }
+
         //Construct the request to check the payment status
         $request = new PxPayLookupRequest();
         $request->setResponse($result);
