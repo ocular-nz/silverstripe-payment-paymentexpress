@@ -132,9 +132,9 @@ class PaymentExpressGateway_PxPay extends PaymentGateway_GatewayHosted
         $billingId = $data['BillingId'];
         $reference = $data['Reference'] ?? '';
 
+        // the billing ID is what charges the card: it stays out of the log
         $logger->debug('Processing saved card payment via PxPost', [
             'Amount' => $amount,
-            'BillingId' => $billingId,
             'Reference' => $reference
         ]);
 
@@ -154,7 +154,6 @@ class PaymentExpressGateway_PxPay extends PaymentGateway_GatewayHosted
             // Create Guzzle client for PxPost
             $client = new Client([
                 'timeout' => 30,
-                'verify' => false
             ]);
 
             // Send payment request
@@ -258,8 +257,6 @@ class PaymentExpressGateway_PxPay extends PaymentGateway_GatewayHosted
 
         //Get encrypted URL from DPS to redirect the user to
         $request_string = $this->makeCheckRequest($request, $data);
-
-        Injector::inst()->get(LoggerInterface::class)->debug('PxPay check response: ' . $request_string);
 
         //Obtain output XML
         $response = new MifMessage($request_string);

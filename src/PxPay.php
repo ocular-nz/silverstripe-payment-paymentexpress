@@ -167,7 +167,6 @@ class PxPay_Curl
         curl_setopt($ch, CURLOPT_POST, 1);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $inputXml);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
 
         #set up proxy, this may change depending on ISP, please contact your ISP to get the correct cURL settings
         #curl_setopt($ch,CURLOPT_PROXY , "proxy:8080");
